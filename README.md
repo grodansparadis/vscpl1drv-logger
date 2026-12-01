@@ -1,6 +1,6 @@
 # vscpl1drv-logger - VSCP Level I CAN4VSCP Logger Driver
 
-<img src="https://vscp.org/images/logo.png" width="100">
+<img src="./logo.png" width="100">
 
 vscpl1drv-logger is a VSCP level I driver for diagnostic logging. It makes it possible to log (VSCP Level I events to a text file. Several drivers can be loaded logging data to different output files and using different filter/masks.
 
