@@ -83,17 +83,17 @@ bool CLog::doFilter(canalMsg *pcanalMsg) {
     return true; // fast escape
 
   // Set bit 31 if extended message
-  if (pcanalMsg->flags | CANAL_IDFLAG_EXTENDED) {
+  if (pcanalMsg->flags & CANAL_IDFLAG_EXTENDED) {
     msgid &= 0x1fffffff;
-    msgid |= 80000000;
+    msgid |= 0x80000000;
   } else {
     // Standard message
     msgid &= 0x000007ff;
   }
 
   // Set bit 30 if RTR
-  if (pcanalMsg->flags | CANAL_IDFLAG_RTR) {
-    msgid |= 40000000;
+  if (pcanalMsg->flags & CANAL_IDFLAG_RTR) {
+    msgid |= 0x40000000;
   }
 
   return !((m_filter ^ msgid) & m_mask);

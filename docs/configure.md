@@ -13,7 +13,7 @@ path[;filter;mask]
 | :--- | :---------- |
 | `path` | The log file, an absolute or relative path. |
 | `filter` | 32-bit filter, decimal or hex with `0x`. Default 0. |
-| `mask` | 32-bit mask. Default 0: everything is logged. |
+| `mask` | 32-bit mask, decimal or hex with `0x`. Default 0: everything is logged. |
 
 Examples: `/tmp/vscp.log` on Linux, `c:\logs\vscp.log;0x0;0x0` on Windows.
 
@@ -25,12 +25,14 @@ Examples: `/tmp/vscp.log` on Linux, `c:\logs\vscp.log;0x0;0x0` on Windows.
 
 ## Filter and mask
 
-A frame is logged when `((id XOR filter) AND mask) == 0`. The filter and mask
-can also be set with `CanalSetFilter` and `CanalSetMask`.
+A frame is logged when `((id XOR filter) AND mask) == 0`, where `id` is the
+CAN id with bit 31 set for an extended frame and bit 30 set for a remote
+(RTR) frame. A mask bit set to 1 means that bit must match the filter; a
+mask of 0 logs everything. The filter and mask can also be set with
+`CanalSetFilter` and `CanalSetMask`.
 
-!> **Known problem:** in the current version a mask other than 0 does not
-filter as described (the bits for extended and RTR frames are not added
-correctly). Leave the mask at 0 and filter in the host.
+Example: `/tmp/vscp.log;0x80000123;0xC00007FF` logs only extended data frames
+with id 0x123.
 
 ## Status
 

@@ -178,22 +178,10 @@ BOOL CLoggerdllApp::InitInstance() {
 //
 
 extern "C" long CanalOpen(const char *pDevice, unsigned long flags) {
-    
+
     long h = 0;
-    char *pFilter = NULL;
-    char *pMask = NULL;
 
-    if (NULL != (pFilter = strchr((char *) pDevice, ';'))) {
-
-        *pFilter = 0;
-        pFilter++;
-
-        if (NULL != (pMask = strchr((char *) pDevice, ';'))) {
-            *pMask = 0;
-            pMask++;
-        }
-    }
-
+    // CLog::open parses the whole configuration string (path;filter;mask)
     CLog *plog = new CLog();
     if (NULL != plog) {
 
@@ -201,15 +189,6 @@ extern "C" long CanalOpen(const char *pDevice, unsigned long flags) {
 
             if (!(h = theApp.addDriverObject(plog))) {
                 delete plog;
-            } else {
-
-                if (NULL != pFilter) {
-                    plog->setFilter(atol(pFilter));
-                }
-
-                if (NULL != pMask) {
-                    plog->setMask(atol(pMask));
-                }
             }
 
         } else {
