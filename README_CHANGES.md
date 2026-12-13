@@ -7,6 +7,12 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## 26.12.0 - 2026-12-13
+
+- The filter and mask work: the filter test used | for &, decimal
+  constants for hex, and the Linux CanalOpen lost hex filter values
+- Calendar version (year.month.patch); CanalGetDllVersion reports it
+  (major << 24 | minor << 16 | patch << 8) on Linux and Windows
 - Built with CMake instead of autotools. The vscp submodule is gone: CMake
   downloads the same vscp commit (d75d4f5c6) with FetchContent, checked
   against its SHA256. `cpack -G DEB` replaces `build_debian_package.sh`.

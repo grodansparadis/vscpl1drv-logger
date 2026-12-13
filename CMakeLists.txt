@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(vscpl1drv-logger
-        VERSION 1.1.1
+        VERSION 26.12.0
         DESCRIPTION "VSCP Level I (CANAL) driver that logs CAN frames to a file"
         LANGUAGES C CXX)
 

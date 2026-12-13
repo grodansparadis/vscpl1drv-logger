@@ -330,7 +330,7 @@ extern "C" unsigned long CanalGetVersion(void) {
 //
 
 extern "C" unsigned long CanalGetDllVersion(void) {
-    return DLL_VERSION;
+    return ((MAJOR_VERSION << 24) + (MINOR_VERSION << 16) + (RELEASE_VERSION << 8) + BUILD_VERSION);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
