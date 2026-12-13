@@ -25,6 +25,18 @@ To build against your own vscp sources instead of the download, add
 
 ## Windows
 
-The CMake build is for Linux only. The Visual Studio project in the `windows`
-folder is old and refers to files of the former single vscp repository, so it
-does not build as it is.
+The same CMake build makes `vscpl1_loggerdrv.dll` with Visual Studio 2019 or
+later (or MinGW). In a Developer Command Prompt:
+
+```bat
+git clone https://github.com/grodansparadis/vscpl1drv-logger.git
+cd vscpl1drv-logger
+cmake -S . -B build -A x64
+cmake --build build --config Release
+cmake --install build --config Release
+```
+
+Use `-A Win32` for a 32-bit DLL, which a 32-bit host needs. The DLL is
+linked with the static runtime, so no Visual C++ redistributable is needed.
+It is installed in `C:\Program Files\VSCP\drivers\level1` (change it with
+`--prefix`), and `cpack -G ZIP -C Release` in the `build` folder makes a zip.

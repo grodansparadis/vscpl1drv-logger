@@ -1,0 +1,51 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [ x64, Win32 ]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Configure CMake
+        run: cmake -S . -B build -A ${{ matrix.arch }}
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Install
+        run: cmake --install build --config Release --prefix "${{ github.workspace }}/stage"
+
+      - name: Check the driver exports the CANAL API
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -property installationPath
+          $dumpbin = Get-ChildItem "$vs\VC\Tools\MSVC" -Recurse -Filter dumpbin.exe | Where-Object { $_.FullName -match 'Hostx64\\x64' } | Select-Object -First 1
+          $exports = & $dumpbin.FullName /exports "stage/drivers/level1/vscpl1_loggerdrv.dll" | Out-String
+          foreach ($f in 'CanalOpen','CanalClose','CanalSend','CanalReceive','CanalSetFilter','CanalSetMask','CanalGetVendorString') {
+            if ($exports -notmatch "\b$f\b") { Write-Error "missing $f"; exit 1 }
+          }
+
+      - name: Package
+        working-directory: build
+        run: cpack -G ZIP -C Release
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: vscpl1drv-logger-windows-${{ matrix.arch }}
+          path: build/*.zip
+          retention-days: 30

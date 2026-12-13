@@ -141,9 +141,15 @@ the `build` folder makes a Debian package.
 
 ## How to build the driver on Windows
 
-The source contains an old Visual Studio project in the `windows` folder. It
-refers to files of the former single vscp repository, so it does not build as
-it is.
+The same CMake build makes `vscpl1_loggerdrv.dll` with Visual Studio. In a
+Developer Command Prompt:
+
+```bat
+cmake -S . -B build -A x64
+cmake --build build --config Release
+```
+
+Use `-A Win32` for a 32-bit DLL. See [the build page](https://grodansparadis.github.io/vscpl1drv-logger/#/build) for more.
 
 ---
 

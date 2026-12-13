@@ -1,6 +1,6 @@
 ; canallogger.def : Declares the module parameters for the DLL.
 
-LIBRARY      "canallogger"
+LIBRARY      "vscpl1_loggerdrv"
 
 EXPORTS
     ; Explicit exports can go here

@@ -28,6 +28,8 @@ stamp, flags, id and number of data bytes, followed by the data bytes.
 | `linux/vscpl1drv-logger.cpp` | The exported CANAL functions (Linux). |
 | `windows/canallogger.cpp` | The exported CANAL functions (Windows). |
 | `common/log.cpp` | Filtering and writing the log. |
+| `CMakeLists.txt` | The build. |
+| `cmake/dependencies.cmake` | The pinned vscp sources, fetched with FetchContent. |
 
 
 Copyright (C) 2000-2026 Ake Hedman, Grodans Paradis AB. MIT license.

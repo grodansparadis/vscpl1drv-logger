@@ -10,6 +10,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 - Built with CMake instead of autotools. The vscp submodule is gone: CMake
   downloads the same vscp commit (d75d4f5c6) with FetchContent, checked
   against its SHA256. `cpack -G DEB` replaces `build_debian_package.sh`.
+- The CMake build also makes the Windows DLL (`vscpl1_loggerdrv.dll`); the old
+  Visual Studio project files are removed. Windows CI builds 32- and 64-bit.
 - Includes `canal-macro.h`, the name the header has had in vscp since 2024
 - The vscp submodule (vscp) points to the latest vscp master (d75d4f5c6)
 - Updated debug files so usable with new VSCP daemon (55eb98f)
