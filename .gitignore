@@ -69,3 +69,6 @@ linux/Makefile
 
 # Codacy tooling
 .codacy/
+
+# CMake build folder
+build/

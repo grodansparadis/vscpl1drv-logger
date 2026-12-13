@@ -48,7 +48,7 @@
 
 #include <canal.h>
 #include <vscp.h>
-#include <canal_macro.h>
+#include <canal-macro.h>
 #include <dllist.h>
 
 #define CANAL_DLL_LOGGER_OBJ_MUTEX	TEXT("___CANAL__DLL_LOGGER_OBJ_MUTEX____")
