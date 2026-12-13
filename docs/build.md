@@ -1,5 +1,18 @@
 # Build and install
 
+## Quick start
+
+In a checkout of the repository, build it with:
+
+```bash
+cmake -S . -B build && cmake --build build
+```
+
+On Linux the driver is then `build/vscpl1drv-logger.so`. With Visual Studio
+on Windows, build with `cmake --build build --config Release`; the DLL is
+then `build\Release\vscpl1_loggerdrv.dll`. The sections below give the
+details.
+
 ## Linux
 
 The driver is built with CMake. The VSCP sources it needs are downloaded when
