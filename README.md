@@ -175,3 +175,10 @@ The [manual](https://docs.vscp.org/vscpd/latest) for vscpd contains full documen
 The vscpd source code may be downloaded from <https://github.com/grodansparadis/vscp>. Source code for other system components of VSCP & Friends are here <https://github.com/grodansparadis>
 
 Copyright (C) 2000-2020 Ake Hedman, Grodans Paradis AB - MIT license.
+
+## Manual as PDF
+
+The whole manual is available as a PDF:
+[vscpl1drv-logger.pdf](https://github.com/grodansparadis/vscpl1drv-logger/releases/download/docs-latest/vscpl1drv-logger.pdf) (latest, made from the docs on master).
+Every release includes the PDF manual of its own version, made by the
+**PDF manual** workflow; see [docs/tools/README.md](docs/tools/README.md).

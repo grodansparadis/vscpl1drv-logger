@@ -72,3 +72,6 @@ linux/Makefile
 
 # CMake build folder
 build/
+
+# PDF manual made locally (docs tools/make-pdf.mjs)
+/docs/vscpl1drv-logger.pdf
