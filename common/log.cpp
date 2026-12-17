@@ -55,7 +55,9 @@ CLog::CLog() {
   m_filter = 0;
   m_mask = 0;
 
-  m_bRun = true;
+  // Set when the worker thread is started (open), so close() and the
+  // destructor do not wait for a thread that never ran
+  m_bRun = false;
 #ifdef WIN32
   m_hTread = 0;
 #else
@@ -186,12 +188,15 @@ bool CLog::open(const char *szfile, unsigned long flags) {
 
     // Create the log write thread.
     DWORD dwThreadId;
+    m_bRun = true;
     if (NULL ==
         (m_hTread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)workThread,
                                  this, 0, &dwThreadId))) {
       // Failure
       rv = false;
-      close();
+      m_bRun = false;
+      fclose(m_flog);
+      m_flog = NULL;
     }
   }
 
@@ -222,11 +227,14 @@ bool CLog::open(const char *szfile, unsigned long flags) {
   if (rv) {
 
     // Create the log write thread.
+    m_bRun = true;
     if (pthread_create(&m_threadId, &thread_attr, workThread, this)) {
 
       syslog(LOG_CRIT, "canallogger: Unable to create logger thread.");
       rv = false;
+      m_bRun = false;
       fclose(m_flog);
+      m_flog = NULL;
     }
   }
 
