@@ -8,6 +8,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 ## Unreleased
 
 - Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
+- Replaced the external README logo with a locally included, attributed VSCP logo.
+
 ## 26.12.0 - 2026-12-13
 
 - The filter and mask work: the filter test used | for &, decimal
